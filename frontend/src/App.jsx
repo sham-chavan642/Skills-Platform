@@ -54,8 +54,11 @@ const ScrollTopButton = ({ threshold = 200, showOnMount = false }) => {
   return (
     <button
       onClick={scrollToTop}
+      type="button"
+      aria-label="Scroll to top"
+      title="Scroll to top"
       className={
-        "fixed right-6 bottom-6 z-50 p-2 rounded-full focus:outline-none focus:ring-sky-300" +
+        "fixed right-6 bottom-6 z-50 p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-300 " +
         "backdrop-blur-sm border border-white/20 shadow-lg cursor-pointer transition-transform"
       }
     >
