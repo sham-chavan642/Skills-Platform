@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { navbarStyles } from '../assets/dummyStyles';
 import logo from '../assets/logo.png';
 import { BookMarked, BookOpen, Contact, Menu, Home, Users, X, BookOpenText } from 'lucide-react';
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useClerk, useUser, UserButton } from "@clerk/clerk-react";
 
 const baseNav = [
@@ -20,8 +20,6 @@ const Navbar = () => {
     const { isSignedIn } = useUser();
     //For mobile toggle
     const [isOpen, setIsOpen] = useState(false);
-    const [lastScrollY, setLastScrollY] = useState(0);
-
     const [isScrolled, setIsScrolled] = useState(false);
     const [showNavbar, setShowNavbar] = useState(true);
 
@@ -42,6 +40,7 @@ const Navbar = () => {
 
     // Scroll hide/show
     useEffect(() => {
+        let lastScrollY = window.scrollY;
         const handleScroll = () => {
             const scrollY = window.scrollY;
             setIsScrolled(scrollY > 20);
@@ -51,12 +50,12 @@ const Navbar = () => {
             } else {
                 setShowNavbar(true);
             }
-            setLastScrollY(scrollY);
+            lastScrollY = scrollY;
         };
 
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [lastScrollY]);
+    }, []);
 
     // Close menu on outside click
     useEffect(() => {
@@ -87,15 +86,15 @@ const Navbar = () => {
             <div className={`${navbarStyles.container}`}>
                 <div className={`${navbarStyles.innerContainer}`}>
                     {/* LOGO */}
-                    <div className=" flex items-center gap-3 select-none">
+                    <Link to="/" className="flex items-center gap-3 select-none" aria-label="UnknownSkill home">
                         <img src={logo} alt="Logo" className=" w-12 h-12" />
                         <div
-                            className=" text-x1 font-bold bg-clip-text text-transparent 
+                            className="text-xl font-bold bg-clip-text text-transparent
                             bg-linear-to-r from-sky-700 to-cyan-600 font-serif leading-[0.95]"
                         >
                             UnknownSkill
                         </div>
-                    </div>
+                    </Link>
 
                     {/* Desk */}
                     <div className={navbarStyles.desktopNav}>
@@ -134,6 +133,9 @@ const Navbar = () => {
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             className={navbarStyles.mobileMenuButton}
+                            type="button"
+                            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                            aria-expanded={isOpen}
                         >
                             {isOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>
